@@ -5,6 +5,7 @@
 	import { loadState, saveState, stashMatch } from '$lib/game/store.js';
 	import { newMatch, difficultyLabel, formatRelative } from '$lib/game/core.js';
 	import type { Difficulty, GameMode, HistoryEntry } from '$lib/game/types.js';
+	import { resolve } from '$app/paths';
 
 	let mode = $state<GameMode>('1p');
 	let difficulty = $state<Difficulty>('medium');
@@ -52,7 +53,7 @@
 			},
 		});
 		stashMatch(match);
-		setTimeout(() => goto('/game'), 140);
+		setTimeout(() => goto(resolve('/game')), 140);
 	}
 
 	function clearHistory() {
