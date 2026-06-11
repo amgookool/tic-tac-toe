@@ -1,0 +1,81 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Play a 3D animated tic-tac-toe match in the browser." />
+  <title>Game · Tic Tac Toe</title>
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <header class="topnav" data-od-id="topnav">
+    <div class="container game-header-inner">
+      <button id="back-btn" class="back-btn" type="button" aria-label="Back to menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>Menu</span>
+      </button>
+      <div class="game-rounds" aria-label="Round progress">
+        <span id="rounds-meta">Round 1 of 5</span>
+        <span class="dots" id="rounds-dots"></span>
+      </div>
+      <div class="game-score">
+        <div class="score-card is-x" id="score-card-x">
+          <div class="glyph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="url(#xScoreGrad)" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/><defs><linearGradient id="xScoreGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E040FB"/><stop offset="1" stop-color="#9C27B0"/></linearGradient></defs></svg>
+          </div>
+          <div class="info">
+            <span class="name" id="score-name-x">Player 1</span>
+            <span class="score-num" id="score-num-x">0</span>
+          </div>
+        </div>
+        <div class="score-card is-o" id="score-card-o">
+          <div class="glyph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="url(#oScoreGrad)" stroke-width="2.6"><circle cx="12" cy="12" r="6"/><defs><linearGradient id="oScoreGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#0E7490"/></linearGradient></defs></svg>
+          </div>
+          <div class="info">
+            <span class="name" id="score-name-o">Player 2</span>
+            <span class="score-num" id="score-num-o">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="game-stage" data-od-id="game-stage">
+    <div class="turn-pill is-x" id="turn-pill" aria-live="polite">
+      <span class="turn-glyph" id="turn-glyph"></span>
+      <span><span class="turn-name" id="turn-name">Player 1</span> · <span id="turn-meta">your move</span></span>
+    </div>
+
+    <div class="board-wrap scene-3d" data-od-id="board-wrap">
+      <div class="board tilt-3d" id="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+      </div>
+      <div class="win-line" id="win-line">
+        <svg id="win-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
+
+    <p style="margin: 0; color: var(--muted); font-size: 13px; font-family: var(--font-mono); letter-spacing: 0.04em;">
+      <kbd style="font-family: inherit; background: var(--surface-2); border: 1px solid var(--border); padding: 2px 6px; border-radius: 4px; font-size: 11px;">Tap</kbd>
+      a cell to play
+    </p>
+  </main>
+
+  <div class="round-overlay" id="round-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" style="display: none;">
+    <div class="round-modal" id="overlay-inner"></div>
+  </div>
+
+  <script src="js/game-core.js"></script>
+  <script src="js/play.js"></script>
+</body>
+</html>

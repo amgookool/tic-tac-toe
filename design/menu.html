@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Set up your tic-tac-toe match: choose mode, names, AI difficulty, and rounds." />
+  <title>Match setup · Tic Tac Toe</title>
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <header class="topnav" data-od-id="topnav">
+    <div class="container topnav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">XO</span>
+        <span>Tic&nbsp;Tac&nbsp;Toe</span>
+      </a>
+      <nav>
+        <a href="index.html" class="hide-on-phone">Home</a>
+        <a href="#history" class="hide-on-phone">History</a>
+      </nav>
+      <a class="btn btn-secondary" href="index.html">← Back</a>
+    </div>
+  </header>
+
+  <main class="menu-page">
+    <div class="container menu-main">
+      <!-- LEFT: title / brand pitch -->
+      <div class="menu-left fade-in fade-in-1">
+        <span class="eyebrow">Step 1 · setup</span>
+        <h1 class="menu-title">
+          <span class="x-mark">X</span>
+          <span class="o-mark">O</span><br/>
+          set the rules.
+        </h1>
+        <p class="menu-subtitle">
+          Pick a mode, set names, choose how many rounds. Everything else is automatic — the board, the timer, the win line.
+        </p>
+
+        <section class="history fade-in fade-in-4" id="history" aria-label="Match history">
+          <div class="history-head">
+            <h3>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+              Recent matches
+            </h3>
+            <button id="clear-history" class="btn btn-ghost" style="font-size: 12px; padding: 4px 8px;">Clear</button>
+          </div>
+          <div id="history-list" class="history-list"></div>
+          <div id="history-empty" class="history-empty">
+            No matches yet. Your first game will appear here.
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: setup card -->
+      <section class="menu-card fade-in fade-in-2" data-od-id="setup" aria-label="Match setup">
+        <h2><span class="num-badge">1</span>Mode</h2>
+        <div class="segmented" role="tablist" aria-label="Game mode">
+          <button type="button" data-mode="1p" role="tab" aria-pressed="true">
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M9 10h.01M15 10h.01"/></svg>
+              1 Player
+            </span>
+          </button>
+          <button type="button" data-mode="2p" role="tab" aria-pressed="false">
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="14" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/></svg>
+              2 Players
+            </span>
+          </button>
+        </div>
+
+        <h2 style="margin-top: 8px;"><span class="num-badge">2</span>Players</h2>
+        <div class="menu-grid-2">
+          <div class="field">
+            <label for="name-x" id="name-x-label">Your name</label>
+            <input id="name-x" class="input" type="text" maxlength="20" placeholder="e.g. Alex" />
+          </div>
+          <div class="field" id="name-o-wrap">
+            <label for="name-o">Player 2 name</label>
+            <input id="name-o" class="input" type="text" maxlength="20" placeholder="e.g. Sam" />
+          </div>
+        </div>
+
+        <div id="difficulty-group">
+          <div class="difficulty-row">
+            <div class="label-row">
+              <span>Computer difficulty</span>
+              <span class="hint">Affects AI strategy</span>
+            </div>
+            <div class="chips" id="difficulty-chips" role="radiogroup" aria-label="AI difficulty">
+              <button type="button" class="chip" data-difficulty="easy" role="radio" aria-pressed="false">
+                <span class="chip-dot"></span>Easy
+              </button>
+              <button type="button" class="chip" data-difficulty="medium" role="radio" aria-pressed="true">
+                <span class="chip-dot"></span>Medium
+              </button>
+              <button type="button" class="chip" data-difficulty="hard" role="radio" aria-pressed="false">
+                <span class="chip-dot"></span>Hard
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounds-row">
+          <div class="label-row">
+            <span>Number of rounds</span>
+            <span class="hint">Best-of — first to majority wins</span>
+          </div>
+          <div class="chips" id="rounds-chips" role="radiogroup" aria-label="Number of rounds">
+            <button type="button" class="chip" data-rounds="1" role="radio" aria-pressed="false">1</button>
+            <button type="button" class="chip" data-rounds="3" role="radio" aria-pressed="false">3</button>
+            <button type="button" class="chip" data-rounds="5" role="radio" aria-pressed="true">5</button>
+            <button type="button" class="chip" data-rounds="7" role="radio" aria-pressed="false">7</button>
+            <button type="button" class="chip" data-rounds="9" role="radio" aria-pressed="false">9</button>
+          </div>
+        </div>
+
+        <div class="menu-cta-row" style="margin-top: 12px;">
+          <button id="start-btn" class="btn btn-primary btn-lg" type="button">
+            Start match
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/game-core.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

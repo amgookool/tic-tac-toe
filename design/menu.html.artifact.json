@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "menu.html",
+  "entry": "menu.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-06-11T01:25:38.157Z",
+  "updatedAt": "2026-06-11T01:25:38.157Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__svelte__list-sections",
+      "mcp__svelte__get-documentation",
+      "Bash(pnpm add *)",
+      "Bash(pnpm check *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "mcp__svelte__svelte-autofixer",
+      "Bash(sed -i '' 's/aria-pressed={difficulty === d}/aria-checked={difficulty === d}/' /Users/adrian/Development/tic-tac-toe/src/routes/menu/+page.svelte)",
+      "Bash(sed -i '' 's/aria-pressed={rounds === r}/aria-checked={rounds === r}/' /Users/adrian/Development/tic-tac-toe/src/routes/menu/+page.svelte)",
+      "Bash(pnpm preview *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4174/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4174/menu)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4174/game)",
+      "Bash(curl -s http://localhost:4174/)",
+      "Bash(curl -s http://localhost:4174/menu)",
+      "Bash(curl -s http://localhost:4174/game)",
+      "Bash(kill %1)",
+      "Bash(npm ls *)",
+      "Read(//tmp/**)",
+      "Bash(npx playwright *)",
+      "Bash(node /tmp/repro.mjs)",
+      "Bash(node /Users/adrian/Development/tic-tac-toe/repro.mjs)",
+      "Bash(node repro2.mjs)",
+      "Bash(node repro.mjs)",
+      "Bash(node repro3.mjs)",
+      "Bash(node /Users/adrian/Development/tic-tac-toe/repro4.mjs)",
+      "Bash(pnpm run *)",
+      "Bash(node repro5.mjs)",
+      "Bash(pnpm remove *)",
+      "Bash(npx vitest *)",
+      "Bash(npx prettier *)"
+    ],
+    "additionalDirectories": [
+      "/tmp",
+      "/private/tmp"
+    ]
+  }
+}
