@@ -31,7 +31,8 @@
       "Bash(node repro5.mjs)",
       "Bash(pnpm remove *)",
       "Bash(npx vitest *)",
-      "Bash(npx prettier *)"
+      "Bash(npx prettier *)",
+      "Bash(grep -rln 'lib/game\\\\|$lib/game' src/routes/)"
     ],
     "additionalDirectories": [
       "/tmp",

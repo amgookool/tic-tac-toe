@@ -4,6 +4,28 @@
 - **Package Manager**: pnpm
 - **Add-ons**: prettier, eslint, tailwindcss, sveltekit-adapter, mcp
 
+## Commands
+
+- `pnpm dev` — dev server | `pnpm build` — static build | `pnpm preview`
+- `pnpm check` — svelte-check (types/a11y) | `pnpm lint` — prettier + eslint | `pnpm format`
+- **Tests**: no `test` script — run `pnpm exec vitest` (watch) or `pnpm exec vitest run` (CI). Vitest + jsdom, matches `src/**/*.test.ts`.
+
+## Architecture
+
+SvelteKit SPA via adapter-static (`200.html` fallback). No backend — all state lives in the browser.
+
+- `src/lib/game/core.ts` — pure game logic + AI (`pickAIMove`: easy/medium/hard; hard = minimax). Side-effect-free, unit-tested.
+- `src/lib/game/store.ts` — persistence: `localStorage['ttt:v1']` (history/stats/settings); `sessionStorage['ttt:match']` hands the active match menu→game (read-once, cleared on read).
+- `src/lib/game/types.ts` — shared types (`Board` is a fixed 9-tuple).
+- `src/routes/` — `/` home, `/menu` setup, `/game` play.
+
+## Conventions & Gotchas
+
+- **Svelte 5 runes mode is enforced** globally; use `$state`/`$derived`/`$props`, not Svelte 4 syntax.
+- **Relative TS imports need the explicit `.js` extension** (e.g. `from './types.js'`) — don't drop it.
+- `firebase` is installed but **unused** — no remote persistence is wired up.
+- `CLAUDE.md` and `AGENTS.md` are kept byte-identical — edit both.
+
 ---
 
 You are able to use the Svelte MCP server, where you have access to comprehensive Svelte 5 and SvelteKit documentation. Here's how to use the available tools effectively:
