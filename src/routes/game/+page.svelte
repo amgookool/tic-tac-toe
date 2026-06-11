@@ -1,3 +1,4 @@
+
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import { goto } from '$app/navigation';
@@ -5,6 +6,7 @@
 	import { emptyBoard, getWinner, pickAIMove, decideMatchWinner, newMatch } from '$lib/game/core.js';
 	import ConfettiCanvas from '$lib/components/ConfettiCanvas.svelte';
 	import type { Board, Match, Player, RoundOutcome } from '$lib/game/types.js';
+	import { resolve } from '$app/paths';
 
 	// ── state ────────────────────────────────────────────────
 	let match = $state<Match | null>(null);
@@ -139,6 +141,7 @@
 		roundResult = null;
 		winningLine = null;
 		locked = false;
+		// eslint-disable-next-line svelte/no-dom-manipulating
 		if (winLineSvg) winLineSvg.replaceChildren();
 	}
 
@@ -160,6 +163,7 @@
 		roundResult = null;
 		winningLine = null;
 		locked = false;
+		// eslint-disable-next-line svelte/no-dom-manipulating
 		if (winLineSvg) winLineSvg.replaceChildren();
 	}
 
@@ -206,6 +210,7 @@
 		line.setAttribute('stroke-linecap', 'round');
 		line.setAttribute('filter', 'url(#winGlow)');
 
+		// eslint-disable-next-line svelte/no-dom-manipulating
 		winLineSvg.replaceChildren(defs, line);
 	}
 
@@ -240,7 +245,7 @@
 <header class="topnav">
 	<div class="container game-header-inner">
 		<button class="back-btn" type="button" aria-label="Back to menu"
-			onclick={() => { if (confirm('Quit the current match?')) goto('/menu'); }}>
+			onclick={() => { if (confirm('Quit the current match?')) goto(resolve('/menu')); }}>
 			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
 			Menu
 		</button>
@@ -260,6 +265,7 @@
 
 		<div class="game-score">
 			<div class="score-card is-x" class:is-turn={current === 'X' && !roundOver}>
+				<!--  eslint-disable-next-line svelte/no-at-html-tags -->
 				<div class="glyph">{@html ICON_X}</div>
 				<div class="info">
 					<span class="name">{match.names.x}</span>
@@ -267,6 +273,7 @@
 				</div>
 			</div>
 			<div class="score-card is-o" class:is-turn={current === 'O' && !roundOver}>
+				<!--  eslint-disable-next-line svelte/no-at-html-tags -->
 				<div class="glyph">{@html ICON_O}</div>
 				<div class="info">
 					<span class="name">{match.names.o}</span>
@@ -280,6 +287,7 @@
 <main class="game-stage" style="min-height: calc(100vh - 65px);">
 	<!-- Turn indicator -->
 	<div class="turn-pill {current === 'X' ? 'is-x' : 'is-o'}" aria-live="polite">
+		<!--  eslint-disable-next-line svelte/no-at-html-tags -->
 		<span class="turn-glyph">{@html current === 'X' ? GLYPH_X : GLYPH_O}</span>
 		<span>
 			<span class="turn-name">{turnName}</span>
@@ -328,6 +336,7 @@
 					}}
 				>
 					{#if v}
+						<!--  eslint-disable-next-line svelte/no-at-html-tags -->
 						<div class="piece is-{v.toLowerCase()}">{@html v === 'X' ? GLYPH_X : GLYPH_O}</div>
 					{/if}
 				</div>
@@ -357,6 +366,7 @@
 					{#if isDraw}
 						<svg viewBox="0 0 100 100" fill="none" stroke="#b45309" stroke-width="12" stroke-linecap="round"><path d="M28 50 L42 64 L72 36"/></svg>
 					{:else}
+						<!--  eslint-disable-next-line svelte/no-at-html-tags -->
 						{@html roundResult === 'X' ? GLYPH_X : GLYPH_O}
 					{/if}
 				</div>
@@ -365,7 +375,7 @@
 				</h2>
 				<p class="result-sub">{isDraw ? 'No one takes this round.' : `Round ${match.round} goes to ${winnerName}.`}</p>
 				<div class="modal-actions">
-					<button class="btn btn-secondary" onclick={() => goto('/menu')}>Back to menu</button>
+					<button class="btn btn-secondary" onclick={() => goto(resolve('/menu'))}>Back to menu</button>
 					<button class="btn btn-primary" onclick={advanceRound}>Next round →</button>
 				</div>
 
@@ -389,7 +399,7 @@
 					</div>
 				</div>
 				<div class="modal-actions">
-					<button class="btn btn-secondary" onclick={() => goto('/menu')}>Main menu</button>
+					<button class="btn btn-secondary" onclick={() => goto(resolve('/menu'))}>Main menu</button>
 					<button class="btn btn-primary" onclick={playAgain}>Play again</button>
 				</div>
 			{/if}
