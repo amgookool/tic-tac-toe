@@ -2,6 +2,7 @@
   "hosting": {
     "site": "amgookool-portfolio-tictactoe",
     "public": "build",
+    "predeploy": ["pnpm build"],
     "ignore": [
       "firebase.json",
       "**/.*",
