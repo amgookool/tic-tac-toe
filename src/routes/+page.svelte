@@ -3,6 +3,7 @@
 	import TopNav from '$lib/components/TopNav.svelte';
 	import { loadState } from '$lib/game/store.js';
 	import type { GameStats } from '$lib/game/types.js';
+	import { resolve } from '$app/paths';
 
 	let stats = $state<GameStats | null>(null);
 
@@ -37,8 +38,8 @@
 				The classic game, rebuilt for the modern web. Play a quick round against the computer, or sit down for a best-of-five with a friend on the same device.
 			</p>
 			<div class="launcher-cta">
-				<a class="btn btn-primary btn-xl" href="/menu">Start a match →</a>
-				<a class="btn btn-secondary btn-xl" href="/game">Jump to board</a>
+				<a class="btn btn-primary btn-xl" href={resolve('/menu')}>Start a match →</a>
+				<a class="btn btn-secondary btn-xl" href={resolve('/game')}>Jump to board</a>
 			</div>
 
 			{#if stats}
@@ -64,7 +65,7 @@
 		</div>
 
 		<div class="launcher-right fade-in fade-in-2">
-			<a href="/menu" class="screen-card">
+			<a href={resolve('/menu')} class="screen-card">
 				<div class="label">
 					<span class="num">01</span>
 					<h3>Match setup</h3>
@@ -80,7 +81,7 @@
 				</div>
 			</a>
 
-			<a href="/game" class="screen-card">
+			<a href={resolve('/game')} class="screen-card">
 				<div class="label">
 					<span class="num">02</span>
 					<h3>3D board</h3>
@@ -88,7 +89,7 @@
 				</div>
 				<div class="preview preview-game">
 					<div class="mini-board">
-						{#each SAMPLE_BOARD as cell}
+						{#each SAMPLE_BOARD as cell, i (i)}
 							<div class="mini-cell {cell?.toLowerCase() ?? ''}">{cell ?? ''}</div>
 						{/each}
 					</div>
