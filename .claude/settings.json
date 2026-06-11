@@ -32,7 +32,8 @@
       "Bash(pnpm remove *)",
       "Bash(npx vitest *)",
       "Bash(npx prettier *)",
-      "Bash(grep -rln 'lib/game\\\\|$lib/game' src/routes/)"
+      "Bash(grep -rln 'lib/game\\\\|$lib/game' src/routes/)",
+      "Bash(xargs -I{} sh -c 'echo \"== {} ==\"; cat {}')"
     ],
     "additionalDirectories": [
       "/tmp",
